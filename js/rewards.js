@@ -1,14 +1,14 @@
 'use strict';
 const wrapEl=$('loot'),chestEl=$('chest'),lootText=$('loottext'),lootOk=$('lootok'),wheelEl=$('wheel');
-let lootTaps=0,lootDone=null,lootOpen=false,spinning=false;
+let lootTaps=0,lootDone=null,lootOpen=false,spinning=false,lootAt=0;
 function mult(){return 1+(save.reb||0)*.25+Math.min(1,(save.wins||0)*.1)}
 function lootShow(title,icon,wheel,done){
 lootDone=done;lootTaps=0;lootOpen=false;$('loottitle').textContent=title;chestEl.textContent=icon;chestEl.style.display=wheel?'none':'';$('wheelbox').style.display=wheel?'':'none';lootText.textContent=wheel?'':'세 번 두드려요!';lootOk.style.display=wheel?'':'none';lootOk.textContent=wheel?'🎯 돌리기':'✔ 받기';wrapEl.className='r0 on';
 }
-function lootClose(){wrapEl.className='';const d=lootDone;lootDone=null;if(d)d()}
+function lootClose(){lootOpen=false;wrapEl.className='';const d=lootDone;lootDone=null;if(d)d()}
 function reveal(tier,icon,text){
 wrapEl.className='on r'+tier;chestEl.style.display='';chestEl.textContent=icon;chestEl.classList.remove('pop');void chestEl.offsetWidth;chestEl.classList.add('pop');$('wheelbox').style.display='none';
-lootText.textContent=['일반','✨ 희귀','💜 영웅','🌈 전설'][tier]+' · '+text;lootOk.textContent='✔ 받기';lootOk.style.display='';lootOpen=true;sfx.win();vib(60+tier*50);persist();
+lootText.textContent=['일반','✨ 희귀','💜 영웅','🌈 전설'][tier]+' · '+text;lootOk.textContent='✔ 받기';lootOk.style.display='';lootOpen=true;lootAt=performance.now();sfx.win();vib(60+tier*50);persist();
 for(let i=0;i<=tier;i++){tone(660*Math.pow(1.3,i),.25,'square',.08,0,.2+i*.1)}
 }
 function givePet(){const c=[];for(let i=0;i<PETS.length;i++)if((save.pets[i]||0)<5)c.push(i);if(!c.length)return null;const i=c[(Math.random()*c.length)|0];save.pets[i]=(save.pets[i]||0)+1;if(save.pet<0)save.pet=i;setPet(save.pet);return PETS[i][0]+' Lv'+save.pets[i]}
@@ -33,6 +33,8 @@ chestEl.addEventListener('pointerdown',()=>{
 if(lootOpen||$('wheelbox').style.display!=='none')return;initAudio();lootTaps++;chestEl.classList.remove('shake');void chestEl.offsetWidth;chestEl.classList.add('shake');tone(200+lootTaps*160,.12,'square',.12,600);vib(30);
 if(lootTaps>=3)openChest();else lootText.textContent='두드려요! '+(3-lootTaps);
 });
+wrapEl.addEventListener('click',e=>{if(e.target!==lootOk&&lootOpen&&performance.now()-lootAt>700)lootClose()});
+document.addEventListener('gesturestart',e=>e.preventDefault());
 lootOk.onclick=()=>{initAudio();if(!lootOpen&&$('wheelbox').style.display!=='none')spin();else if(lootOpen)lootClose()};
 function freeSpin(){if(save.spinDay===today())return;save.spinDay=today();persist();lootShow('🎡 오늘의 무료 뽑기','🎡',true,openHub)}
 const ROAD=[['첫 성 함락',s=>s.st.castles>=1,100],['좋은 문 5번',s=>s.st.good>=5,100],['강화 1번',s=>s.up.some(v=>v>0),150],['피버 발동',s=>s.st.fevers>=1,150],['스킬 사용',s=>s.st.skills>=1,150],['3연속 성공',s=>s.st.combos>=1,200],['펫 데려오기',s=>Object.keys(s.pets).length>=1,200],['적 10마리 처치',s=>s.st.mobs>=10,200],['5스테이지 도달',s=>s.stage>=5,300],['첫 보스 처치',s=>s.st.bosses>=1,600]];

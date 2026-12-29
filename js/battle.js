@@ -53,7 +53,7 @@ if(save.stage<=1&&!(save.st.gates>0)){G.stage=1;startRun()}else openHub();
 function startAuto(){initAudio();G.auto=true;G.reel=0;G.mode='adv';G.stage=3;save=newSave();save.up=[6,4,0,0,0,0,0,0];save.stage=100;slot=-1;startRun()}
 function startReel(){startAuto();G.reel=1;reelCap('만두 <b>600개</b> 투입',2.2);clearTrack();G.count=600;syncN();G.len=13;G.hp=420;buildCastle();for(let i=0;i<G.n;i++){SB[i]=-9;SX[i]=(Math.random()-.5)*7;SZ[i]=Math.random()*4-1}startFever();startAttack();G.launched=0;G.stateT=.5;G.shake=.6;G.flash=.5;burst(0,3,-13,200,14,.7,-1,8)}
 
-function startFever(){stat('fevers',1);G.fever=0;G.feverWait=0;G.feverT=5+mod.fdur;sfx.fever();popText('🔥 FEVER');G.flash=Math.max(G.flash,.5);G.shake=Math.max(G.shake,.4);burst(G.lead,1,0,120,10,.5,-1,6)}
+function startFever(){stat('fevers',1);G.fever=0;G.feverWait=0;G.feverT=5+mod.fdur;sfx.fever();popText('🔥 FEVER');burst(G.lead,1,0,120,10,.5,-1,6)}
 function addFever(v){if(G.feverT>0)return;G.fever=Math.min(1,G.fever+v*(1+mod.fgain)*(G.mut==='hot'?2:1))}
 
 function killSlime(i){

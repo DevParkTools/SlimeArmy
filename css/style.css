@@ -118,7 +118,8 @@ body.shoot #toast,body.shoot #hud,body.shoot #cap,body.shoot #pop,body.shoot .sc
 #chest{font-size:min(36vw,22vh,150px);line-height:1.2;cursor:pointer;filter:drop-shadow(0 0 30px #ffe35c);animation:wob 1s infinite}
 #chest.shake{animation:shk .35s}
 @keyframes shk{20%{rotate:-18deg;scale:1.2}50%{rotate:16deg;scale:1.25}80%{rotate:-8deg}}
-#chest.pop{animation:starin .5s cubic-bezier(.2,2,.4,1)}
+#chest.pop{animation:lootin .3s ease-out;pointer-events:none}
+@keyframes lootin{from{scale:.7;opacity:0}}
 #loottext{font-size:20px;min-height:28px}
 #wheelbox{position:relative;width:min(70vw,42vh,300px);aspect-ratio:1}
 #wheelbox em{position:absolute;left:50%;translate:-50% 0;top:-16px;z-index:1;font-style:normal;font-size:30px;color:#ffe35c}
@@ -181,3 +182,6 @@ h1 span:first-child{background:#d8402a;box-shadow:0 0 0 .05em #d8402a,0 .1em 0 .
 @media (max-height:760px),(max-height:940px) and (orientation:landscape){#tag{display:none}}
 @media (orientation:landscape) and (max-height:560px){#title .box{align-items:flex-start;margin:0;min-height:100%;padding-left:2vw}#title h1{font-size:13vh;text-align:left}#title h1 br{display:initial}#title .grow{display:none!important}#quiz{margin-top:auto}}
 @media (orientation:portrait){#title .grow{min-height:14vh}#title .row{gap:6px}}
+#loot,#loot *{touch-action:none}
+#lootok{position:relative;z-index:2;min-width:180px;min-height:60px}
+html,body{touch-action:none}

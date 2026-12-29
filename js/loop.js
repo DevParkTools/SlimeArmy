@@ -66,7 +66,7 @@ if(capT>0){capT-=rdt;if(capT<=0)elCap.style.display='none'}
 if(capT<=0)elCap.style.display='none';
 if(G.shield>0)G.shield=Math.max(0,G.shield-dt);if(G.freeze>0)G.freeze=Math.max(0,G.freeze-dt);if(G.magnet>0)G.magnet=Math.max(0,G.magnet-dt);if(G.rocket>0)G.rocket=Math.max(0,G.rocket-dt);
 if(G.shield>0&&G.state!=='title'&&Math.random()<.6){const a=Math.random()*TAU;emit(G.lead+Math.cos(a)*2,.4+Math.random(),Math.sin(a)*2,0,1,0,.4,.3,.4,.8,1,0)}
-if(G.feverT>0){G.feverT-=dt;if(Math.random()<.8)emit((Math.random()-.5)*9,.1,-Math.random()*18,0,3+Math.random()*4,8,.7,.35,1,.6+Math.random()*.4,.3,0)}
+if(G.feverT>0)G.feverT-=dt;
 if(G.state==='run'||G.state==='boss'){
 const ax=((kr?1:0)-(kl?1:0)+joy)*(G.mut==='mirror'?-1:1);
 if(ax){G.px=clamp(G.px+ax*9*dt,-3.2,3.2);dragP=G.px;if(drag!==null)drag=null}
@@ -88,7 +88,7 @@ else showResult();
 if(Math.random()<.12)burst((Math.random()-.5)*9,.5+Math.random()*4,-3-Math.random()*6,10,3,.35,Math.random()*6|0,1);
 }
 if(G.state!=='fail'){updSlimes(dt);if(G.state!=='title'){if(G.isBoss){bricks.visible=roofs.visible=false}else updCastle(dt);updBoss(dt,G.state==='run'?-30-Math.max(0,G.len-11-G.dist):-13)}weather(dt)}
-groundU.uD.value=G.dist;groundU.uF.value=skyU.uF.value=G.feverT>0?1:0;groundU.uT.value=skyU.uT.value=G.t;
+groundU.uD.value=G.dist;groundU.uF.value=skyU.uF.value=0;groundU.uT.value=skyU.uT.value=G.t;
 updPet(dt);updSkill(dt);coach(rdt);fireworks(rdt);updFx(rdt,dt);
 updCrystals();updCamera(rdt);updParts(dt);
 if(G.state!=='title')updHud();

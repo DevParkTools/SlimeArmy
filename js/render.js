@@ -15,9 +15,7 @@ const gfx=GX.attach({renderer,camera,comp:compM,src:'t',uv:'v',ao:.85,aoRadius:.
 sunShade.proxy(slimes);
 sunShade.cast(bricks,roofs,crystals,...mobMeshes,bossBody,...bossM,...hz.map(h=>h.g),coinMesh);
 for(const g of gates)sunShade.cast(g.g.children[2]);
-let blurK=0;
 function render(){
-const fast=G.state==='run'&&(G.feverT>0||G.rocket>0)?.55:0;blurK+=(fast-blurK)*.1;gfx.blur=blurK;gfx.y=.35;
 shade.material.opacity=GX.heavy()?.14:.34;
 const cz=G.state==='attack'||G.state==='collapse'||G.state==='result'?-(G.len-G.dist):0;
 sunShade.update(G.lead*.5,0,-1.5,0,0,cz-26);

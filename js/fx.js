@@ -29,8 +29,7 @@ for(let k=0;k<3;k++){const c=PAL[(Math.random()*6)|0];emit((Math.random()-.5)*14
 }
 if(st==='boss'){fx.hpT-=rdt;if(fx.hpT<=0){const d=Math.round(fx.last-boss.hp);if(d>0){floatText('-'+d.toLocaleString(),d>boss.max*.08?'#ffe35c':'#fff')}fx.last=boss.hp;fx.hpT=.28}}
 const fv=G.feverT>0;
-if(fv!==fx.fever){if(fv){ring(G.lead,.2,0,12,1,.8);ring(G.lead,.2,0,8,2,.8,.12);edge('#ffb03a');G.wave=1}fx.fever=fv}
-if((fv||G.rocket>0)&&st==='run'){const s=Math.random()<.5?-1:1;emit(s*(3.6+Math.random()*1.6),.4+Math.random()*4,-16-Math.random()*8,0,0,34,.6,.22,1,.95,.8,0)}
+if(fv!==fx.fever){if(fv){ring(G.lead,.2,0,8,1,.8);edge('#ffb03a')}fx.fever=fv}
 if((st==='run'||st==='boss')&&G.combo>=3){const c=PAL[G.combo>=5?(Math.random()*6)|0:1];for(let k=0;k<2;k++)emit(G.lead+(Math.random()-.5)*2,.3,1+Math.random(),(Math.random()-.5),1.5+Math.random()*2,5,.6,.4,c[0],c[1],c[2],0)}
 if(st==='title'||st==='result'){fx.idle-=rdt;if(fx.idle<=0){fx.idle=1.6+Math.random();G.wave=1;ring((Math.random()-.5)*4,.15,0,4,(Math.random()*6)|0,.8)}}
 }

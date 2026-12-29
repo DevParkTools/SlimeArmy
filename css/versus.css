@@ -5,3 +5,5 @@ body{--vq-bg:#fff8e8;--vq-ink:#173d2d;--vq-line:#1d6a4c}
 .versus #cnt{top:calc(50px + env(safe-area-inset-top))}
 @media (orientation:landscape) and (max-height:520px){#bVersus{position:fixed;right:16px;bottom:16px}}
 @media (orientation:portrait){.versus #cnt{left:58%}}
+html:not(.can-rotate) [data-rotate]{display:none}
+@media (orientation:landscape) and (max-height:520px){#title #bVersus{bottom:72px}}

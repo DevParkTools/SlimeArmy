@@ -29,12 +29,14 @@ spinDeg+=1440+((360-(k*45+22.5)-spinDeg%360)+360)%360;wheelEl.style.transform='r
 for(let i=0;i<18;i++)tone(500+i*30,.05,'square',.05,0,i*i*.0075);
 setTimeout(()=>{spinning=false;const w=WHEEL[k];if(w[1]===-1){const p=givePet();if(p){reveal(2,'🐣','펫 '+p);return}}if(w[1]===-2){save.boost=(save.boost||0)+1;reveal(1,'🔥','다음 판 피버 시작');return}const n=w[1]<0?150:w[1];save.coin+=n;reveal(n>=800?3:n>=200?1:0,'🪙','코인 +'+n)},manual?20:2700);
 }
-chestEl.addEventListener('pointerdown',()=>{
+function tapChest(){
 if(lootOpen||$('wheelbox').style.display!=='none')return;initAudio();lootTaps++;chestEl.classList.remove('shake');void chestEl.offsetWidth;chestEl.classList.add('shake');tone(200+lootTaps*160,.12,'square',.12,600);vib(30);
 if(lootTaps>=3)openChest();else lootText.textContent='두드려요! '+(3-lootTaps);
-});
+}
+chestEl.addEventListener('pointerdown',tapChest);
 wrapEl.addEventListener('click',e=>{if(e.target!==lootOk&&lootOpen&&performance.now()-lootAt>700)lootClose()});
 document.addEventListener('gesturestart',e=>e.preventDefault());
+addEventListener('keydown',e=>{if(!wrapEl.classList.contains('on')||e.code!=='Enter'&&e.code!=='Space')return;e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;if(lootOk.style.display!=='none')lootOk.click();else tapChest()});
 lootOk.onclick=()=>{initAudio();if(!lootOpen&&$('wheelbox').style.display!=='none')spin();else if(lootOpen)lootClose()};
 function freeSpin(){if(save.spinDay===today())return;save.spinDay=today();persist();lootShow('🎡 오늘의 무료 뽑기','🎡',true,openHub)}
 const ROAD=[['첫 성 함락',s=>s.st.castles>=1,100],['좋은 문 5번',s=>s.st.good>=5,100],['강화 1번',s=>s.up.some(v=>v>0),150],['피버 발동',s=>s.st.fevers>=1,150],['스킬 사용',s=>s.st.skills>=1,150],['3연속 성공',s=>s.st.combos>=1,200],['펫 데려오기',s=>Object.keys(s.pets).length>=1,200],['적 10마리 처치',s=>s.st.mobs>=10,200],['5스테이지 도달',s=>s.stage>=5,300],['첫 보스 처치',s=>s.st.bosses>=1,600]];

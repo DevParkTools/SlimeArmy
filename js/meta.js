@@ -61,6 +61,7 @@ const code=prompt('백업 코드 붙여넣기');if(!code)return;
 try{const o=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));if(!o||typeof o.coin!=='number'||!Array.isArray(o.up))throw 0;save=loadSave(o);persist();toast('✔ 불러왔어요');closeSet()}catch(e){toast('코드를 읽지 못했어요')}
 }
 const petBody=makeInst(M.pet,8,.9,.8),petEar=makeInst(M.ear,2,.8,.3);
+sunShade.cast(petBody,petEar);
 let petI=-1,petX=2,petC=null;
 function setPet(i){petI=PETS[i]&&save.pets[i]?i:-1;if(petI<0){petBody.count=petEar.count=0;return}const c=petC=hex(PETS[i][1]);const cols=[c,[1,1,1],[1,1,1],[.08,.04,.16],[.08,.04,.16],c];for(let k=0;k<6;k++)setCol(petBody,k,cols[k][0],cols[k][1],cols[k][2]);setCol(petEar,0,c[0]*.8,c[1]*.8,c[2]*.8);setCol(petEar,1,c[0]*.8,c[1]*.8,c[2]*.8);petBody.count=6;petEar.count=2;flag(petBody);flag(petEar)}
 const PP=[[0,0,0,.55],[-.2,.12,.42,.17],[.2,.12,.42,.17],[-.2,.12,.56,.08],[.2,.12,.56,.08],[0,-.05,-.55,.2]];

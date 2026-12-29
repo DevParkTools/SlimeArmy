@@ -10,11 +10,11 @@ if(G.shoot&&now-lastTap<320)cycleShoot();
 lastTap=now;
 if(drag===null){drag=e.pointerId;dragX=e.clientX;dragP=G.px;try{canvas.setPointerCapture(e.pointerId)}catch(err){}}
 });
-canvas.addEventListener('pointermove',e=>{if(e.pointerId!==drag)return;G.px=clamp(dragP+(e.clientX-dragX)/Math.min(innerWidth,innerHeight*.8)*10*(G.mut==='mirror'?-1:1),-3.2,3.2)});
+canvas.addEventListener('pointermove',e=>{if(e.pointerId!==drag)return;const to=dragP+(e.clientX-dragX)/Math.min(innerWidth,innerHeight*.8)*10*CTRL.sens*(G.mut==='mirror'?-1:1);G.px=clamp(to,-3.2,3.2);if(to!==G.px){dragX=e.clientX;dragP=G.px}});
 const endDrag=e=>{if(e.pointerId===drag)drag=null};
 canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',endDrag);
 const stick=$('stick'),knob=$('knob');let joyId=null;
-function joyMove(e){const r=stick.getBoundingClientRect();const dx=clamp((e.clientX-r.left-r.width/2)/42,-1,1),dy=clamp((e.clientY-r.top-r.height/2)/42,-1,1);joy=Math.abs(dx)<.12?0:dx;knob.style.transform='translate('+dx*34+'px,'+dy*34+'px)'}
+function joyMove(e){const r=stick.getBoundingClientRect();const dx=clamp((e.clientX-r.left-r.width/2)/(r.width*.36),-1,1),dy=clamp((e.clientY-r.top-r.height/2)/(r.width*.36),-1,1);joy=Math.abs(dx)<.12?0:dx;knob.style.transform='translate('+dx*34+'px,'+dy*34+'px)'}
 stick.addEventListener('pointerdown',e=>{initAudio();joyId=e.pointerId;try{stick.setPointerCapture(e.pointerId)}catch(err){}joyMove(e)});
 stick.addEventListener('pointermove',e=>{if(e.pointerId===joyId)joyMove(e)});
 const joyEnd=e=>{if(e.pointerId===joyId){joyId=null;joy=0;knob.style.transform=''}};
@@ -30,7 +30,7 @@ initAudio();
 if(k==='Space'){e.preventDefault();if((G.state==='run'||G.state==='boss')&&G.fever>=1)startFever()}
 if(k==='KeyC')cycleShoot();
 if(k==='KeyE'||k==='ShiftLeft')useSkill();
-if(k==='Escape'){if(G.shoot)exitShoot();else if($('settings').classList.contains('on'))closeSet();else if(G.state==='pause')resume();else pauseGame()}
+if(k==='Escape'){if(G.shoot)exitShoot();else if(G.state==='pause')resume();else pauseGame()}
 if((k==='KeyR'||k==='Enter'||k==='Space')&&G.state==='fail'){e.preventDefault();startRun()}
 });
 addEventListener('keyup',e=>{if(e.code==='ArrowLeft'||e.code==='KeyA')kl=false;if(e.code==='ArrowRight'||e.code==='KeyD')kr=false});
@@ -41,7 +41,7 @@ document.addEventListener('contextmenu',e=>e.preventDefault());
 if(matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0&&matchMedia('(hover:none)').matches)document.body.classList.add('touch');
 addEventListener('touchstart',()=>document.body.classList.add('touch'),{once:true,passive:true});
 
-let curScreen=null,setFrom=null;
+let curScreen=null;
 function show(id){if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();if(curScreen)$(curScreen).classList.remove('on');curScreen=id;if(id){$(id).classList.add('on');$(id).scrollTop=0}}
 function goTitle(){
 $('coach').classList.remove('on');coachT=0;G.scd=0;G.giant=0;
@@ -51,10 +51,7 @@ clearParts();syncN();show('title');$('hud').classList.remove('on');
 }
 function pauseGame(){if(MP.on)return;if(G.state==='run'||G.state==='attack'||G.state==='boss'){G.prev=G.state;G.state='pause';show('pause')}}
 function resume(){G.state=G.prev;show(null)}
-function openSet(){setFrom=curScreen;show('settings');refreshSet()}
-function closeSet(){show(setFrom)}
-function refreshSet(){document.querySelectorAll('[data-o]').forEach(b=>{const v=opt[b.dataset.o];b.textContent=v?'ON':'OFF';b.classList.toggle('v',v)})}
-document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const k=b.dataset.o;opt[k]=!opt[k];if(k==='snd'&&master)master.gain.value=opt.snd?.6:0;refreshSet();persist()});
+function openSet(){DPSettings.open()}
 function loadSave(o){const n=Object.assign(newSave(),o);if(o&&!o.up){n.up[0]=Math.min(10,o.sLv||0);n.up[1]=Math.min(10,o.pLv||0);n.stage=Math.min(100,n.stage);n.cur=n.stage}delete n.sLv;delete n.pLv;return n}
 function renderSlots(){
 const l=$('slotlist');l.textContent='';
@@ -70,7 +67,7 @@ l.appendChild(row);
 const tap=(id,fn)=>$(id).addEventListener('click',()=>{initAudio();tone(660,.06,'sine',.12,880);fn()});
 tap('bstart',()=>{renderSlots();show('slots')});
 document.querySelector('[data-back]').onclick=()=>show('title');
-tap('bset',openSet);tap('bset2',openSet);tap('bclose',closeSet);
+tap('bset',openSet);tap('bset2',openSet);
 tap('bauto',startAuto);tap('breel',startReel);
 tap('bpost',makePosts);
 tap('bshoot',cycleShoot);tap('bshoot2',()=>{startAuto();cycleShoot()});tap('bshoot3',()=>{resume();cycleShoot()});
@@ -78,7 +75,7 @@ tap('bpause',()=>{if(G.auto)goTitle();else pauseGame()});
 tap('bresume',resume);tap('bre2',()=>startRun());
 const home=()=>{if(G.auto||slot<0)goTitle();else{persist();goTitle();openHub()}};tap('bhome',home);tap('bhome2',home);tap('bhome3',home);tap('bpclose',goTitle);
 tap('bnext',next);
-tap('bshare',share);tap('bhelp',openHelp);tap('bvs',startChallenge);tap('bexp',exportSave);tap('bimp',importSave);
+tap('bshare',share);tap('bvs',startChallenge);
 tap('upS',()=>{if(save.coin>=costS()){save.coin-=costS();save.up[0]++;persist();refreshUp();sfx.good()}});
 tap('upP',()=>{if(save.coin>=costP()){save.coin-=costP();save.up[1]++;persist();refreshUp();sfx.good()}});
 let failAt=0;

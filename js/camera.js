@@ -5,7 +5,7 @@ const vw=innerWidth,vh=innerHeight;
 let cw=vw,ch=vh,bw,bh,l=0,t=0;
 if(force){bw=force[0];bh=force[1];const s=Math.min(vw/bw,vh/bh);cw=bw*s;ch=bh*s}
 else if(G.shoot){bw=1080;bh=G.shoot===1?1920:1080;const s=Math.min(vw/bw,vh/bh);cw=bw*s;ch=bh*s;l=(vw-cw)/2;t=(vh-ch)/2}
-else{const pr=Math.min(devicePixelRatio||1,Q[qLv].pr);bw=Math.round(vw*pr);bh=Math.round(vh*pr)}
+else{const pr=GFX.ratio(vw,vh);bw=Math.round(vw*pr);bh=Math.round(vh*pr)}
 W=Math.max(2,bw);H=Math.max(2,bh);aspect=W/H;
 canvas.style.width=cw+'px';canvas.style.height=ch+'px';canvas.style.left=l+'px';canvas.style.top=t+'px';
 renderer.setPixelRatio(1);renderer.setSize(W,H,false);
